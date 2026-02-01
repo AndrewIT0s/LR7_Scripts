@@ -1,0 +1,344 @@
+/* Общие сбросы */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fff;
+  padding: 0;
+  margin: 0;
+}
+
+.container {
+  max-width: 950px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+/* Хедер с фильтрами */
+.filters-header {
+  width: 100%;
+  background-color: #ffdce0;
+  padding: 12px 0;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.filters-header button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  padding: 5px 10px;
+  font-size: 16px;
+}
+
+.filters-header button.active {
+  font-weight: 700;
+  text-decoration: underline;
+  color: #000;
+}
+
+/* Старый хедер (если нужно оставить для других целей) */
+.header {
+  background-color: #fff;
+  border-top: 4px solid #ffdce0;
+  border-bottom: 1px solid #eee;
+  padding: 15px 0;
+  margin-bottom: 25px;
+}
+
+.top-bar {
+  width: 100%;
+  background-color: #ffdce0;
+  padding: 12px 0;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.add-btn {
+  margin: 20px auto;
+  display: block;
+  background-color: #ffdce0;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.add-btn:hover {
+  background-color: #ffb6b9;
+}
+
+/* Контейнер для таблицы и кнопок удаления */
+.table-with-delete-container {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* Основная таблица */
+table {
+  flex: 1;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+th, td {
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+th {
+  background-color: #f9f1f2;
+  font-weight: 600;
+}
+
+td select {
+  width: 100%;
+  border: none;
+  padding: 5px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.status-active {
+  background-color: #ffdce0;
+  padding: 5px 10px;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+.status-done {
+  background-color: #d6f5d6;
+  padding: 5px 10px;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+.status-cancelled {
+  background-color: #fff2b2;
+  padding: 5px 10px;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+.deadline-active {
+  color: #ff0000;
+  font-weight: 600;
+}
+
+.delete-buttons-column {
+  margin-left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.delete-cell {
+  text-align: center;
+  vertical-align: middle;
+  width: 60px;
+}
+
+table th:last-child,
+table td:last-child {
+  border: none;
+  background: transparent;
+}
+
+.delete-button-wrapper {
+  height: 57px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-btn-icon {
+  background-color: #ffdce0;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 8px 12px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 35px;
+}
+
+.delete-btn-icon:hover {
+  background-color: #ffb6b9;
+}
+
+/* Модальное окно */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  width: 500px;
+  max-width: 90%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ffdce0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #999;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn:hover {
+  color: #ff0000;
+  background-color: #ffdce0;
+  border-radius: 50%;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.form-row label {
+  width: 100px;
+  font-weight: 500;
+  margin-right: 15px;
+}
+
+.form-row input,
+.form-row select {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #ffdce0;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+/* Стили для выпадающего списка статусов */
+.status-select {
+  padding: 5px !important;
+}
+
+.select-active {
+  background-color: #ffdce0;
+}
+
+.select-done {
+  background-color: #d6f5d6;
+}
+
+.select-cancelled {
+  background-color: #fff2b2;
+}
+
+.option-active {
+  background-color: #ffdce0;
+  padding: 8px;
+}
+
+.option-done {
+  background-color: #d6f5d6;
+  padding: 8px;
+}
+
+.option-cancelled {
+  background-color: #fff2b2;
+  padding: 8px;
+}
+
+.modal-footer {
+  margin-top: 25px;
+  text-align: center;
+  padding-top: 15px;
+  border-top: 1px solid #ffdce0;
+}
+
+.modal-footer button {
+  background-color: #ffdce0;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.modal-footer button:hover {
+  background-color: #ffb6b9;
+}
+
+.status-examples {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #ccc;
+}
+
+.status-examples p {
+  margin: 5px 0;
+  padding: 5px 10px;
+  border-radius: 5px;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.example-active {
+  background-color: #ffdce0;
+}
+
+.example-done {
+  background-color: #d6f5d6;
+}
+
+.example-cancelled {
+  background-color: #fff2b2;
+}
