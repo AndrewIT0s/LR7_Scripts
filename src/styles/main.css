@@ -18,14 +18,13 @@ body {
   padding: 0 20px;
 }
 
-/* Хедер с фильтрами */
 .filters-header {
   width: 100%;
   background-color: #ffdce0;
-  padding: 12px 0;
+  padding: 15px 0;
   display: flex;
   justify-content: center;
-  gap: 30px;
+  gap: 450px; 
   margin-bottom: 20px;
 }
 
@@ -34,17 +33,21 @@ body {
   border: none;
   cursor: pointer;
   font-weight: 500;
-  padding: 5px 10px;
+  padding: 8px 20px;
   font-size: 16px;
+  transition: all 0.3s ease;
+  color: #666;
+}
+
+.filters-header button:hover {
+  color: #000;
 }
 
 .filters-header button.active {
   font-weight: 700;
-  text-decoration: underline;
   color: #000;
 }
 
-/* Старый хедер (если нужно оставить для других целей) */
 .header {
   background-color: #fff;
   border-top: 4px solid #ffdce0;
@@ -81,14 +84,12 @@ h1 {
   background-color: #ffb6b9;
 }
 
-/* Контейнер для таблицы и кнопок удаления */
 .table-with-delete-container {
   display: flex;
   align-items: flex-start;
   width: 100%;
 }
 
-/* Основная таблица */
 table {
   flex: 1;
   border-collapse: collapse;
@@ -185,7 +186,6 @@ table td:last-child {
   background-color: #ffb6b9;
 }
 
-/* Модальное окно */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -264,7 +264,6 @@ table td:last-child {
   font-size: 14px;
 }
 
-/* Стили для выпадающего списка статусов */
 .status-select {
   padding: 5px !important;
 }
@@ -341,4 +340,4 @@ table td:last-child {
 
 .example-cancelled {
   background-color: #fff2b2;
-}
+} 
